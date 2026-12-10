@@ -2,6 +2,11 @@
   <div class="language-switcher">
     <button
       class="language-button"
+      :class="{ collapsed }"
+      :title="collapsed ? localeName : undefined"
+      aria-haspopup="menu"
+      :aria-expanded="isDropdownOpen"
+      :aria-label="collapsed ? localeName : undefined"
       @click="toggleDropdown"
       @blur="handleBlur"
     >
@@ -17,8 +22,9 @@
         <path d="M10 3C10 3 7.5 5.5 7.5 10C7.5 14.5 10 17 10 17" stroke="currentColor" stroke-width="1.5"/>
         <path d="M10 3C10 3 12.5 5.5 12.5 10C12.5 14.5 10 17 10 17" stroke="currentColor" stroke-width="1.5"/>
       </svg>
-      <span class="language-label">{{ localeName }}</span>
+      <span v-if="!collapsed" class="language-label">{{ localeName }}</span>
       <svg
+        v-if="!collapsed"
         class="chevron"
         :class="{ 'chevron-open': isDropdownOpen }"
         width="16"
@@ -60,6 +66,11 @@ import { useI18n } from '../composables/useI18n'
 
 const { currentLocale, setLocale, availableLocales, localeName } = useI18n()
 
+defineProps({
+  // Icon-rail mode: only the globe is shown
+  collapsed: { type: Boolean, default: false }
+})
+
 const isDropdownOpen = ref(false)
 
 const languageNames = {
@@ -94,53 +105,73 @@ const selectLanguage = (locale) => {
 }
 
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md, 8px);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background var(--transition, 150ms ease);
   font-family: inherit;
   font-size: 0.875rem;
-  color: #334155;
+  text-align: left;
+  color: var(--color-text-secondary, #334155);
 }
 
 .language-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--color-surface-muted, #f1f5f9);
+}
+
+.language-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Rail mode: center the globe only */
+.language-button.collapsed {
+  justify-content: center;
+  padding: var(--space-2, 0.5rem) 0;
 }
 
 .globe-icon {
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   flex-shrink: 0;
 }
 
 .language-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-weight: 500;
 }
 
+/* Menu opens upward, so the closed chevron points up and flips when open */
 .chevron {
-  color: #64748b;
-  transition: transform 0.2s ease;
+  color: var(--color-muted, #64748b);
+  transform: rotate(180deg);
+  transition: transform var(--transition, 150ms ease);
   flex-shrink: 0;
 }
 
 .chevron-open {
-  transform: rotate(180deg);
+  transform: rotate(0deg);
 }
 
+/* Opens upward, left-aligned to the trigger; may extend past the rail */
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 160px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-md, 0 10px 25px rgba(0, 0, 0, 0.1));
   z-index: 1000;
   overflow: hidden;
 }
@@ -164,12 +195,12 @@ const selectLanguage = (locale) => {
 }
 
 .dropdown-item:hover {
-  background: #f8fafc;
+  background: var(--color-surface-muted, #f1f5f9);
 }
 
 .dropdown-item.active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--color-primary-soft, #eff6ff);
+  color: var(--color-primary, #2563eb);
 }
 
 .language-name {
@@ -177,7 +208,7 @@ const selectLanguage = (locale) => {
 }
 
 .check-icon {
-  color: #2563eb;
+  color: var(--color-primary, #2563eb);
   flex-shrink: 0;
 }
 </style>
