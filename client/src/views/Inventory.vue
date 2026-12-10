@@ -234,7 +234,7 @@ export default {
 }
 
 .page-header p {
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   font-size: 0.875rem;
 }
 
@@ -244,13 +244,13 @@ export default {
   align-items: center;
   gap: 1.5rem;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
 }
 
 .card-title {
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-text, #0f172a);
   margin: 0;
 }
 
@@ -274,10 +274,10 @@ export default {
   width: 100%;
   padding: 0.5rem 2.5rem 0.5rem 2.5rem;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: var(--radius-md, 8px);
   font-size: 0.875rem;
-  color: #0f172a;
-  background: #f8fafc;
+  color: var(--color-text, #0f172a);
+  background: var(--color-bg, #f8fafc);
   transition: all 0.2s;
 }
 
@@ -308,8 +308,8 @@ export default {
 }
 
 .clear-search:hover {
-  background: #e2e8f0;
-  color: #64748b;
+  background: var(--color-border, #e2e8f0);
+  color: var(--color-muted, #64748b);
 }
 
 .clear-search svg {
@@ -321,7 +321,7 @@ export default {
 .error {
   padding: 2rem;
   text-align: center;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
 }
 
 .error {
@@ -334,6 +334,13 @@ export default {
 }
 
 .clickable-row:hover {
-  background: #eff6ff !important;
+  background: var(--color-primary-soft, #eff6ff) !important;
+}
+
+/* Narrow screens: stack fixed grids, scroll wide tables, avoid page-level overflow */
+@media (max-width: 900px) {
+  .card {
+    overflow-x: auto;
+  }
 }
 </style>

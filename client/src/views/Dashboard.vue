@@ -736,7 +736,7 @@ export default {
 
 .header-meta {
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
 }
 
 .kpi-section {
@@ -759,10 +759,12 @@ export default {
 }
 
 .kpi-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 1rem;
+  /* consistent card surface */
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.1));
+  padding: 1.25rem;
 }
 
 .kpi-header {
@@ -772,7 +774,7 @@ export default {
 .kpi-label {
   font-size: 0.813rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   text-transform: uppercase;
   letter-spacing: 0.025em;
 }
@@ -780,21 +782,21 @@ export default {
 .kpi-value {
   font-size: 2rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text, #0f172a);
   margin-bottom: 0.5rem;
   letter-spacing: -0.025em;
 }
 
 .kpi-goal {
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   margin-bottom: 0.75rem;
 }
 
 .kpi-progress-bar {
   width: 100%;
   height: 6px;
-  background: #f1f5f9;
+  background: var(--color-surface-muted, #f1f5f9);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -823,6 +825,7 @@ export default {
 
 .chart-content {
   padding: 1rem;
+  min-width: 0;
 }
 
 .donut-chart {
@@ -928,7 +931,7 @@ export default {
 
 .health-metric-label {
   font-size: 0.688rem;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -937,7 +940,7 @@ export default {
 .health-metric-value {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text, #0f172a);
   letter-spacing: -0.025em;
 }
 
@@ -978,8 +981,8 @@ export default {
 .h-bar-container {
   flex: 1;
   height: 32px;
-  background: #f8fafc;
-  border-radius: 6px;
+  background: var(--color-bg, #f8fafc);
+  border-radius: var(--radius-sm, 6px);
   overflow: hidden;
 }
 
@@ -1011,7 +1014,7 @@ export default {
   padding-right: 1rem;
   font-size: 0.75rem;
   color: #94a3b8;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--color-border, #e2e8f0);
 }
 
 .line-chart-area {
@@ -1052,13 +1055,13 @@ export default {
 }
 
 .line-bar.empty-bar {
-  background: #e2e8f0;
+  background: var(--color-border, #e2e8f0);
   box-shadow: none;
   min-height: 4px;
 }
 
 .line-bar:hover {
-  background: #2563eb;
+  background: var(--color-primary, #2563eb);
   transform: scaleY(1.05);
 }
 
@@ -1070,7 +1073,7 @@ export default {
 .line-bar-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   white-space: nowrap;
 }
 
@@ -1109,7 +1112,7 @@ export default {
 }
 
 .clickable-row:hover {
-  background: #eff6ff !important;
+  background: var(--color-primary-soft, #eff6ff) !important;
 }
 
 /* Tasks Card Styles */
@@ -1130,8 +1133,8 @@ export default {
 .task-input {
   flex: 1;
   padding: 0.75rem;
-  border: 2px solid #e2e8f0;
-  border-radius: 8px;
+  border: 2px solid var(--color-border, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
   font-size: 0.95rem;
   transition: border-color 0.2s ease;
 }
@@ -1146,7 +1149,7 @@ export default {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md, 8px);
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -1164,7 +1167,7 @@ export default {
 .no-tasks {
   text-align: center;
   padding: 2rem;
-  color: #64748b;
+  color: var(--color-muted, #64748b);
   font-style: italic;
 }
 
@@ -1179,14 +1182,14 @@ export default {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background: #f8fafc;
-  border-radius: 8px;
+  background: var(--color-bg, #f8fafc);
+  border-radius: var(--radius-md, 8px);
   border: 2px solid transparent;
   transition: all 0.2s ease;
 }
 
 .task-item:hover {
-  border-color: #e2e8f0;
+  border-color: var(--color-border, #e2e8f0);
   background: white;
 }
 
@@ -1210,7 +1213,7 @@ export default {
   flex: 1;
   cursor: pointer;
   user-select: none;
-  color: #0f172a;
+  color: var(--color-text, #0f172a);
   font-size: 0.95rem;
 }
 
@@ -1220,7 +1223,7 @@ export default {
   background: #ef4444;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm, 6px);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
@@ -1239,7 +1242,7 @@ export default {
 .po-button {
   padding: 0.5rem 1rem;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm, 6px);
   font-size: 0.813rem;
   font-weight: 600;
   cursor: pointer;
@@ -1253,13 +1256,13 @@ export default {
 }
 
 .po-button.create:hover {
-  background: #2563eb;
+  background: var(--color-primary, #2563eb);
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
 }
 
 .po-button.view {
-  background: #64748b;
+  background: var(--color-muted, #64748b);
   color: white;
 }
 
@@ -1267,5 +1270,25 @@ export default {
   background: #475569;
   transform: translateY(-1px);
   box-shadow: 0 2px 4px rgba(100, 116, 139, 0.3);
+}
+
+/* With the 256px sidebar showing, the content column is ~256px narrower than the
+   viewport, so grids must stack below 1200px, not just below 900px. */
+@media (max-width: 1200px) {
+  .charts-grid,
+  .order-health-container {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid > *,
+  .order-health-container > *,
+  .kpi-section > * {
+    min-width: 0;
+  }
+
+  .donut-chart {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
 }
 </style>
